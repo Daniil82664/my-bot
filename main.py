@@ -5,7 +5,7 @@ from aiogram import Bot, Dispatcher, types, F
 from aiogram.filters import Command
 from aiogram.utils.keyboard import InlineKeyboardBuilder
 
-TOKEN = "9267601880:AAET36BSBkGBRXiZgwclUXKZbypp2l6vZ-w"
+TOKEN = "9267601880:AAGVTFQlFxegbJlKpF-9v_5ioK_GWs0IRLc"
 ADMIN_ID = 7079177364
 
 bot = Bot(token=TOKEN)
