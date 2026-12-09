@@ -57,19 +57,20 @@ async def process_buy(callback: types.CallbackQuery):
     await callback.message.answer(f"✅ Заявка на **{product}** принята! Скоро свяжемся с вами.", parse_mode="Markdown")
     await callback.answer()
 
-async def handle(request):
-    return web.Response(text="Bot is running!")
+# Мини-сервер для Render и UptimeRobot
+async def health_check(request):
+    return web.Response(text="Bot is alive!")
 
 async def main():
     app = web.Application()
-    app.router.add_get("/", handle)
+    app.router.add_get("/", health_check)
     runner = web.AppRunner(app)
     await runner.setup()
     port = int(os.environ.get("PORT", 8080))
     site = web.TCPSite(runner, "0.0.0.0", port)
     await site.start()
 
-    print("Магазин успешно запущен!")
+    print("Магазин и веб-сервер успешно запущены!")
     await dp.start_polling(bot)
 
 if __name__ == "__main__":
