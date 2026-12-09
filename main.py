@@ -1,14 +1,14 @@
+import os
 import asyncio
+from aiohttp import web
 from aiogram import Bot, Dispatcher, types, F
 from aiogram.filters import Command
 from aiogram.utils.keyboard import InlineKeyboardBuilder
-from aiogram.client.session.aiohttp import AiohttpSession
 
 TOKEN = "9267601880:AAET36BSBkGBRXiZgwclUXKZbypp2l6vZ-w"
 ADMIN_ID = 7079177364
 
-session = AiohttpSession(proxy="http://proxy.server:3128")
-bot = Bot(token=TOKEN, session=session)
+bot = Bot(token=TOKEN)
 dp = Dispatcher()
 
 @dp.message(Command("start"))
@@ -57,7 +57,18 @@ async def process_buy(callback: types.CallbackQuery):
     await callback.message.answer(f"✅ Заявка на **{product}** принята! Скоро свяжемся с вами.", parse_mode="Markdown")
     await callback.answer()
 
+async def handle(request):
+    return web.Response(text="Bot is running!")
+
 async def main():
+    app = web.Application()
+    app.router.add_get("/", handle)
+    runner = web.AppRunner(app)
+    await runner.setup()
+    port = int(os.environ.get("PORT", 8080))
+    site = web.TCPSite(runner, "0.0.0.0", port)
+    await site.start()
+
     print("Магазин успешно запущен!")
     await dp.start_polling(bot)
 
